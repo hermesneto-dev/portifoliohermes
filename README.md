@@ -22,7 +22,7 @@
 
 Este é o portfólio de Hermes de Almeida Martins Neto, estudante de Engenharia de Computação na Universidade Ceuma. O site reúne uma apresentação pessoal, áreas de atuação, tecnologias utilizadas, projetos acadêmicos e formas de contato.
 
-A interface usa uma identidade minimalista em preto e branco, com tipografia de alto contraste, detalhes sutis e layout responsivo para desktop e celular.
+A interface mantém uma identidade minimalista em preto e branco nos temas escuro e claro, com tipografia de alto contraste, detalhes sutis e layout responsivo para desktop e celular.
 
 ## Capturas de tela
 
@@ -44,7 +44,7 @@ A interface usa uma identidade minimalista em preto e branco, com tipografia de 
 
 A navegação usa React Router e está dividida nas páginas Início (`/`), Sobre (`/sobre`), Projetos (`/projetos`) e Contato (`/contato`). Todas compartilham o mesmo cabeçalho e rodapé e funcionam em telas menores.
 
-O seletor de tema alterna entre claro e escuro. A escolha fica salva no `localStorage` e permanece após recarregar a página.
+O seletor de tema alterna entre claro e escuro. A preferência fica salva no `localStorage` e permanece após recarregar a página. A logo do cabeçalho também adapta suas cores ao tema ativo.
 
 ## Estrutura e arquitetura
 
@@ -59,6 +59,7 @@ Os componentes `Button` e `Card` usam utilitários Tailwind CSS. O serviço [`ap
 | React 19 | Componentes e interface da aplicação |
 | TypeScript | Tipagem do código |
 | React Router 7 | Navegação entre páginas e fallback de rota |
+| Context API e localStorage | Tema global com preferência persistente |
 | Vite 7 | Servidor de desenvolvimento e build de produção |
 | HTML e CSS | Estrutura e apresentação visual |
 | Tailwind CSS 4 | Utilitários e integração de estilos no build |
@@ -91,7 +92,7 @@ pnpm run build:static
 
 O projeto é uma aplicação front-end estática e não possui uma API própria nem banco de dados. Os arquivos compilados são servidos pela Vercel. A configuração em [`vercel.json`](./vercel.json) define o comando de build, o diretório `dist/public` e o fallback para `/index.html`. Assim, uma requisição direta a `/sobre`, `/projetos` ou `/contato` recebe a entrada da SPA em vez de um 404 do servidor.
 
-O cliente de API pode ser habilitado quando houver um endpoint real: configure `VITE_API_BASE_URL` em `.env.local`, usando `.env.example` como referência. Sem essa configuração, `apiFetch` informa claramente que a URL não foi definida. Os testes de produção verificam as páginas e o fallback SPA; não há endpoint de backend a testar.
+O cliente de API pode ser habilitado quando houver um endpoint real: configure `VITE_API_BASE_URL` em `.env.local`, usando `.env.example` como referência. Sem essa configuração, `apiFetch` informa claramente que a URL não foi definida. A validação local conferiu as quatro rotas, o fallback SPA, o menu móvel e a persistência do tema. Não há endpoint de backend para testar.
 
 ## Reflexão
 
