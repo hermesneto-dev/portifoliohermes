@@ -96,7 +96,8 @@ button { color: inherit; }
   display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border);
 }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.site-logo { display: block; width: 28px; height: 28px; object-fit: contain; }
+.site-logo { display: block; width: 28px; height: 28px; object-fit: contain; transition: filter .25s ease; }
+:root[data-theme="light"] .site-logo { filter: invert(1); }
 .wordmark-name, .footer-brand { font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 38px); }
 .nav-link { color: var(--muted-foreground); font-size: 11px; transition: color .2s ease; }
