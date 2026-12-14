@@ -1,4 +1,4 @@
-import { CodeXml, Database, Smartphone } from "lucide-react";
+import { ArrowUpRight, CodeXml, Database, Smartphone } from "lucide-react";
 import Card from "../components/Card";
 import { focusAreas, profile, technologyGroups } from "../data/portfolio";
 
@@ -48,6 +48,7 @@ export default function About() {
                 <Icon size={19} strokeWidth={1.5} aria-hidden="true" />
                 <h3>{area.title}</h3>
                 <p>{area.description}</p>
+                <ArrowUpRight className="about-focus-arrow" size={14} aria-hidden="true" />
               </article>
             );
           })}
