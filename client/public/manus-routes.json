@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Hermes — Portfólio"}]}
+{"routes":[{"path":"/","title":"Hermes — Início"},{"path":"/sobre","title":"Hermes — Sobre"},{"path":"/projetos","title":"Hermes — Projetos"},{"path":"/contato","title":"Hermes — Contato"}]}

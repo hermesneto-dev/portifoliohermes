@@ -3,13 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#090909" />
     <meta name="description" content="Portfólio de Hermes, estudante de Engenharia de Computação na Universidade Ceuma. Conheça seus projetos em Front End, banco de dados e mobile." />
     <link rel="icon" type="image/png" href="/logo.png" />
     <title>Hermes — Engenharia de Computação</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("hermes-portfolio-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+          if (savedTheme === "dark") document.documentElement.classList.add("dark");
+        }
+      } catch {
+        // O tema padrão é escuro se o navegador bloquear o armazenamento.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

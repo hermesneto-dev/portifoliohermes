@@ -6,6 +6,7 @@
 
 [![React](https://img.shields.io/badge/React-19-111111?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-111111?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React Router](https://img.shields.io/badge/React_Router-7-111111?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![Vite](https://img.shields.io/badge/Vite-7-111111?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-111111?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
@@ -41,7 +42,15 @@ A interface usa uma identidade minimalista em preto e branco, com tipografia de 
 - **Projetos:** Serviço de Avaliação PlusMedia, Sistema Portuário Evereste, Sistema de Automatização de Clínicas, Loja Virtual OutfitMen e Base do Clássico DayZ.
 - **Contato:** LinkedIn, WhatsApp e GitHub.
 
-A navegação principal leva às seções por âncoras da própria página. O menu também se adapta a telas menores.
+A navegação usa React Router e está dividida nas páginas Início (`/`), Sobre (`/sobre`), Projetos (`/projetos`) e Contato (`/contato`). Todas compartilham o mesmo cabeçalho e rodapé e funcionam em telas menores.
+
+O seletor de tema alterna entre claro e escuro. A escolha fica salva no `localStorage` e permanece após recarregar a página.
+
+## Estrutura e arquitetura
+
+O código fica em `client/src`, separado por responsabilidade: `components` (layout e componentes reutilizáveis), `contexts` e `hooks` (tema global), `data` (conteúdo tipado), `pages` (rotas) e `services` (comunicação HTTP). O planejamento do escopo está em [`requirements.md`](./requirements.md) e a visão de arquitetura em [`architecture.md`](./architecture.md).
+
+Os componentes `Button` e `Card` usam utilitários Tailwind CSS. O serviço [`api.ts`](./client/src/services/api.ts) oferece `apiFetch<T>()`, com tratamento de status HTTP e validação de resposta JSON. Ele está preparado para uma API futura, mas não há backend neste projeto e a interface não envia requisições.
 
 ## Tecnologias utilizadas
 
@@ -49,6 +58,7 @@ A navegação principal leva às seções por âncoras da própria página. O me
 | --- | --- |
 | React 19 | Componentes e interface da aplicação |
 | TypeScript | Tipagem do código |
+| React Router 7 | Navegação entre páginas e fallback de rota |
 | Vite 7 | Servidor de desenvolvimento e build de produção |
 | HTML e CSS | Estrutura e apresentação visual |
 | Tailwind CSS 4 | Utilitários e integração de estilos no build |
@@ -79,9 +89,9 @@ pnpm run build:static
 
 **Site publicado:** [https://portifoliohermes.vercel.app/](https://portifoliohermes.vercel.app/)
 
-O projeto é uma aplicação front-end estática e não possui uma API própria nem banco de dados. Os arquivos compilados são servidos pela Vercel. A configuração em [`vercel.json`](./vercel.json) define o comando de build, o diretório `dist/public` e o fallback para `/index.html`. Assim, uma requisição direta a uma rota da aplicação recebe a entrada da SPA em vez de um 404 do servidor.
+O projeto é uma aplicação front-end estática e não possui uma API própria nem banco de dados. Os arquivos compilados são servidos pela Vercel. A configuração em [`vercel.json`](./vercel.json) define o comando de build, o diretório `dist/public` e o fallback para `/index.html`. Assim, uma requisição direta a `/sobre`, `/projetos` ou `/contato` recebe a entrada da SPA em vez de um 404 do servidor.
 
-Os testes de produção verificam a resposta da página inicial, o carregamento dos arquivos estáticos e o acesso direto a um caminho submetido ao fallback. Como não existe API de aplicação, não há endpoint de backend a testar.
+O cliente de API pode ser habilitado quando houver um endpoint real: configure `VITE_API_BASE_URL` em `.env.local`, usando `.env.example` como referência. Sem essa configuração, `apiFetch` informa claramente que a URL não foi definida. Os testes de produção verificam as páginas e o fallback SPA; não há endpoint de backend a testar.
 
 ## Reflexão
 
